@@ -8,6 +8,9 @@
     "https://www.googleapis.com/auth/script.container.ui",
     "https://www.googleapis.com/auth/script.external_request"
   ],
+  "urlFetchWhitelist": [
+    "https://mcp.sente.in/"
+  ],
   "addOns": {
     "common": {
       "name": "rlab.works Finance & EU Compliance",
