@@ -1,0 +1,27 @@
+{
+  "timeZone": "Etc/UTC",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/spreadsheets.currentonly",
+    "https://www.googleapis.com/auth/script.container.ui",
+    "https://www.googleapis.com/auth/script.external_request"
+  ],
+  "addOns": {
+    "common": {
+      "name": "rlab.works Finance & EU Compliance",
+      "logoUrl": "https://sente.in/icons/rlab-icon-128.png",
+      "layoutProperties": {
+        "primaryColor": "#080808",
+        "secondaryColor": "#fc762f"
+      },
+      "openLinkUrlPrefixes": [
+        "https://mcp.sente.in/",
+        "https://sente.in/",
+        "https://rlab.works/"
+      ]
+    },
+    "sheets": {}
+  }
+}

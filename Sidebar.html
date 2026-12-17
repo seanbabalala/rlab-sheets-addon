@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    :root { --bg:#fafafa; --surface:#fff; --ink:#080808; --muted:#6e6e76; --line:#e6e6ea; --accent:#fc762f; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:16px; background:var(--bg); color:#171719; font:400 13.5px/1.55 "Manrope",system-ui,sans-serif; }
+    .rl-logo { display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:16px; letter-spacing:-0.03em; color:var(--ink); }
+    .rl-logo__mark { position:relative; width:19px; height:19px; border-radius:6px; background:var(--ink); display:inline-block; }
+    .rl-logo__mark i { position:absolute; right:3.5px; bottom:3.5px; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+    .rl-logo b { color:var(--muted); font-weight:600; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:14px; }
+    h3 { margin:0 0 8px; font-size:14px; font-weight:500; color:var(--ink); }
+    .muted { color:var(--muted); font-size:12px; margin:0; }
+    input { width:100%; padding:9px 10px; border:1px solid #c9c9cf; border-radius:8px; font-size:12.5px; margin-top:6px; }
+    .pill { display:inline-flex; align-items:center; justify-content:center; width:100%; margin-top:10px; padding:10px 14px; border-radius:999px; border:0; background:var(--ink); color:#fafafa; font-size:13px; font-weight:500; cursor:pointer; text-decoration:none; }
+    .pill--ghost { background:transparent; color:var(--ink); border:1px solid #c9c9cf; }
+    code { font-family:ui-monospace,monospace; font-size:11.5px; background:#f1f1f3; padding:2px 5px; border-radius:4px; display:block; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="rl-logo"><span class="rl-logo__mark"><i></i></span>rlab<b>.</b>works</div>
+  <p class="muted" style="margin-top:6px;">Finance &amp; EU Compliance Formulas</p>
+
+  <div class="card">
+    <h3>Available Functions</h3>
+    <code>=RLAB_VAT("DE143593636")</code>
+    <code>=RLAB_IBAN("DE89370400440532013000")</code>
+    <code>=RLAB_ECB_FX(1000, "USD", "EUR")</code>
+    <code>=RLAB_EU_VAT("DE", "FR", TRUE)</code>
+    <code>=RLAB_SEC_REVENUE("AAPL")</code>
+    <code>=RLAB_DMARC("sente.in")</code>
+    <code>=RLAB_LEI("SAP SE")</code>
+  </div>
+
+  <div class="card">
+    <h3>Pro License Key</h3>
+    <p id="status" class="muted">Checking status...</p>
+    <input id="keyInput" type="password" placeholder="snt_addons_... or snt_suite_..." />
+    <button class="pill" onclick="saveKey()">Activate Key</button>
+    <a class="pill pill--ghost" href="https://mcp.sente.in/#pricing" target="_blank" rel="noopener">Get Pro Key ($9/mo or $49/yr)</a>
+  </div>
+
+  <p class="muted" style="margin-top:16px;">Built by rlab.works · HK SYC LIMITED<br/>Uses minimal spreadsheets.currentonly permission.</p>
+
+  <script>
+    google.script.run.withSuccessHandler(function(st) {
+      var el = document.getElementById('status');
+      if (st && st.active) el.textContent = 'Active (' + st.tier + '): ' + st.used + ' / ' + st.monthlyQuota + ' calls this month.';
+      else el.textContent = 'Free tier active (25 calls/day).';
+    }).getRlabLicenseStatus();
+
+    function saveKey() {
+      var key = document.getElementById('keyInput').value;
+      document.getElementById('status').textContent = 'Verifying...';
+      google.script.run.withSuccessHandler(function(r) {
+        document.getElementById('status').textContent = r.active
+          ? 'Activated (' + r.tier + ', quota ' + r.monthlyQuota + '/mo).'
+          : (r.message || 'Verification failed.');
+      }).saveRlabLicenseKey(key);
+    }
+  </script>
+</body>
+</html>
